@@ -17,6 +17,8 @@ In theory, since we're implementing TDS 5.0, this client might work with other S
 
 ### Suggested dev reference material for contributers
 * [TDS 5.0 Functional Specification Version 3.8](http://www.sybase.com/content/1040983/Sybase-tds38-102306.pdf)
-  * This spec is fairly complete, but it's got a few ??? entries -- if you can find a newer version of the spec to use, let its existence be known.
-* `Sybase.AdoNet4.AseClient` wireshark packet captures
-* [jTDS](http://jtds.sourceforge.net/) if the above isn't informative enough (credit to them for figuring this out)
+  * There is a newer version of the spec (Version 3.9) -- if you can find a link to this spec, let its existence be known.
+* `Sybase.AdoNet4.AseClient` packet captures
+  1. Dump the raw TDS packets with this connection string parameter: `ProtocolCapture=output-dump-file.tds`
+  1. Translate to readable text using the 'ribo' utility packaged with Sybase client installation @ `C:\Sybase\jutils-XXX\ribo` from command line (requires RIBO_HOME and JAVA_HOME env vars): `ribo output-dump-file.tds readable-file.txt`
+  1. This will be immensely useful in translating capability bytes
