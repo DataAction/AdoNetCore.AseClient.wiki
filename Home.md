@@ -6,10 +6,7 @@ Early-alpha
 * In general worth comparing each type for equivalence with the SqlClient for best practice.
 * In general worth comparing each type for equivalence with the old AseClient for completeness of a drop in replacement.
 * SqlException has an Errors collection containing SqlError objects. It is derived from DbException.
-* SqlDbType - we have no equivalent...
 * We should avoid depending on Linq.
-* Async support would be sick as this is lacking in the old AseClient. 
-* Ensure that parameterised SQL escapes dangerous characters and protects against SQL injection.
 * Consider running this to eliminate the JIT cost prior to packing the Nuget package: http://www.jackdermody.net/article/Compiling_NET_Core_to_Native
 
 ### DBMS Support
@@ -22,3 +19,16 @@ In theory, since we're implementing TDS 5.0, this client might work with other S
   1. Dump the raw TDS packets with this connection string parameter: `ProtocolCapture=output-dump-file.tds`
   1. Translate to readable text using the 'ribo' utility packaged with Sybase client installation @ `C:\Sybase\jutils-XXX\ribo` from command line (requires RIBO_HOME and JAVA_HOME env vars): `ribo output-dump-file.tds readable-file.txt`
   1. This will be immensely useful in translating capability bytes
+
+### Running the integration tests
+The unit tests should run without any work as they are isolated from an ASE Server dependency. However the integration tests need an ASE Server to work. Once you have one of those, you'll need to add a ConnectionStrings.json file to the root of the `AdoNetCore.AseClient.Tests` project directory.
+
+The file should be of the form:
+```json
+{
+    "default": "Data Source=[server-name];Port=[port];Database=[Database];Uid=[UserId];Pwd=[Password];",
+    "pooled": "Data Source=[server-name];Port=[port];Database=[Database];Uid=[UserId];Pwd=[Password];Pooling=true",
+    "big-packetsize": "Data Source=[server-name];Port=[port];Database=[Database];Uid=[UserId];Pwd=[Password];PacketSize=1024;"
+}
+```
+Be sure to add this file to your .gitignore file to prevent it from being checked-in.
