@@ -31,4 +31,8 @@ The file should be of the form:
     "big-packetsize": "Data Source=[server-name];Port=[port];Database=[Database];Uid=[UserId];Pwd=[Password];PacketSize=1024;"
 }
 ```
-Be sure to add this file to your .gitignore file to prevent it from being checked-in.
+The specified user will need sufficient permissions to drop and create database objects as well as perform SELECT, INSERT, UPDATE, and DELETE operations on those objects, and to EXEC stored procedures.
+
+The objects themselves and any test data are created by the tests when they execute.
+
+Be sure to add ConnectionStrings.json to your .gitignore file to prevent it from being checked-in.
