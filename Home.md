@@ -19,20 +19,3 @@ In theory, since we're implementing TDS 5.0, this client might work with other S
   1. Dump the raw TDS packets with this connection string parameter: `ProtocolCapture=output-dump-file.tds`
   1. Translate to readable text using the 'ribo' utility packaged with Sybase client installation @ `C:\Sybase\jutils-XXX\ribo` from command line (requires RIBO_HOME and JAVA_HOME env vars): `ribo output-dump-file.tds readable-file.txt`
   1. This will be immensely useful in translating capability bytes
-
-### Running the integration tests
-The unit tests should run without any work as they are isolated from an ASE Server dependency. However the integration tests need an ASE Server to work. Once you have one of those, you'll need to add a ConnectionStrings.json file to the root of the `AdoNetCore.AseClient.Tests` project directory.
-
-The file should be of the form:
-```json
-{
-    "default": "Data Source=[server-name];Port=[port];Database=[Database];Uid=[UserId];Pwd=[Password];",
-    "pooled": "Data Source=[server-name];Port=[port];Database=[Database];Uid=[UserId];Pwd=[Password];Pooling=true",
-    "big-packetsize": "Data Source=[server-name];Port=[port];Database=[Database];Uid=[UserId];Pwd=[Password];PacketSize=1024;"
-}
-```
-The specified user will need sufficient permissions to drop and create database objects as well as perform SELECT, INSERT, UPDATE, and DELETE operations on those objects, and to EXEC stored procedures.
-
-The objects themselves and any test data are created by the tests when they execute.
-
-Be sure to add ConnectionStrings.json to your .gitignore file to prevent it from being checked-in.
