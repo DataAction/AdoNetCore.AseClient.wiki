@@ -14,6 +14,7 @@ In theory, since we're implementing TDS 5.0, this client might work with other S
 
 ### Suggested dev reference material for contributers
 * [TDS 5.0 Functional Specification Version 3.8](http://www.sybase.com/content/1040983/Sybase-tds38-102306.pdf)
+  * [TDS 5.0 Functional Specification Version 3.4](http://www.schemamania.org/sybase/doc/pdf/tds_50_functional_specification.pdf)
   * There is a newer version of the spec (Version 3.9) -- if you can find a link to this spec, let its existence be known.
 * `Sybase.AdoNet4.AseClient` packet captures
   1. Dump the raw TDS packets with this connection string parameter: `ProtocolCapture=output-dump-file.tds`
