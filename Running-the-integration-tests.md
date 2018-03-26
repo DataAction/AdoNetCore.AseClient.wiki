@@ -28,4 +28,4 @@ dotnet test --no-build --no-restore --verbosity quiet --filter "TestCategory=qui
 
 (remove `--no-build --no-restore --verbosity quiet` if you want to turn off those flags).
 
-Note about tools: the built in Visual Studio test runner doesn't run the tests for all target frameworks, just the first listed. This is fine for quick testing, but should be avoided when it comes time to submit a PR / merge.
+**Note about tools:** the built in Visual Studio test runner doesn't run the tests for all target frameworks, just the first listed. This is fine for quick testing, but should be avoided when it comes time to submit a PR / merge.
