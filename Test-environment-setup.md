@@ -1,3 +1,10 @@
+Roughly, the steps for setting up a test environment are:
+1. Download and install a trial version of ASE
+2. Set up a test database
+3. Enter connection details into `DatabaseLoginDetails.json`
+
+---
+
 The following script should suffice to set up a test database
 ```
 use master
