@@ -1,7 +1,15 @@
 Roughly, the steps for setting up a test environment are:
 1. Download and install a trial version of ASE
-2. Set up a test database
-3. Enter connection details into `DatabaseLoginDetails.json`
+2. Set up a server
+  * **NOTE:** Some tests require the server's character encoding to be configured as `utf8` to pass.
+    * The faults that emerge in another encoding do not seem to be significant. In particular, what differs based on server encoding is:
+      1. Amount of trailing space on things like `char` and `nchar`
+      2. How the server uses the specified size constraints things like `char` and `nchar`.
+    * Personally, this shouldn't be an issue in the real world because:
+      1. Developers will likely not care about the amount of trailing space and `Trim` it all themselves
+      2. Schema designers should take into account how much space is required to store data, and should take into consideration how the server encoding affects this.
+3. Create a test database
+4. Enter connection details into `DatabaseLoginDetails.json`
 
 ---
 
