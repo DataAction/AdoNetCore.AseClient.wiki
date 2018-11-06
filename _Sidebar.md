@@ -1,4 +1,5 @@
-* [Home](https://github.com/DataAction/AdoNetCore.AseClient/wiki)
+[Home](https://github.com/DataAction/AdoNetCore.AseClient/wiki)
+
 * Using the driver
   * [Add custom charset support](https://github.com/DataAction/AdoNetCore.AseClient/wiki/Add-custom-charset-support)
 * Developing the driver
