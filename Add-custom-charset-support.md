@@ -1,4 +1,4 @@
-⚠️ **NOTE:** Not available in versions prior to `0.12.0`
+⚠️ **NOTE:** Not available in versions prior to `0.13.0`
 
 # Introduction
 
