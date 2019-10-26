@@ -29,6 +29,7 @@ go
 use your_test_db
 exec sp_configure 'number of user connections', 100
 exec sp_configure 'enable unicode normalization', 0
+exec sp_configure 'heap memory per user', 65535
 go
 
 ```
